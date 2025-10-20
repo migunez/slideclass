@@ -31,8 +31,8 @@ export const slides = [
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mt-12">
             <Card className="p-8 transition-all duration-500 opacity-0 animate-[slideInLeft_0.8s_ease-out_1s_forwards]" style={{ transform: 'translateX(-50px)' }}>
               <img 
-                src={businessMeeting} 
-                alt="Reunión empresarial profesional" 
+                src={globalMap} 
+                alt="Red empresarial global" 
                 className="w-full h-48 object-cover rounded-lg mb-6 shadow-lg opacity-0 animate-[scaleIn_0.6s_ease-out_1.3s_forwards]"
               />
               <h3 className="font-serif text-2xl font-bold mb-3 text-foreground opacity-0 animate-[fadeIn_0.5s_ease-out_1.6s_forwards]">Mercados Industriales</h3>
@@ -43,8 +43,8 @@ export const slides = [
             
             <Card className="p-8 transition-all duration-500 opacity-0 animate-[slideInRight_0.8s_ease-out_1.2s_forwards]" style={{ transform: 'translateX(50px)' }}>
               <img 
-                src={b2bPartnership} 
-                alt="Asociación B2B" 
+                src={businessSectors} 
+                alt="Diversidad de sectores empresariales" 
                 className="w-full h-48 object-cover rounded-lg mb-6 shadow-lg opacity-0 animate-[scaleIn_0.6s_ease-out_1.5s_forwards]"
               />
               <h3 className="font-serif text-2xl font-bold mb-3 text-foreground opacity-0 animate-[fadeIn_0.5s_ease-out_1.7s_forwards]">Factores Sociales</h3>
@@ -97,13 +97,13 @@ export const slides = [
 
             <div className="space-y-6">
               <img 
-                src={businessMeeting} 
-                alt="Entorno empresarial moderno" 
+                src={smallVsLarge} 
+                alt="Comparación de empresas pequeñas versus grandes organizaciones" 
                 className="w-full rounded-2xl shadow-2xl object-cover h-64 opacity-0 animate-[slideInRight_0.8s_ease-out_0.4s_forwards]"
               />
               <img 
-                src={b2bPartnership} 
-                alt="Asociación B2B estratégica" 
+                src={productUsage} 
+                alt="Uso de productos en contexto empresarial" 
                 className="w-full rounded-2xl shadow-2xl object-cover h-64 opacity-0 animate-[slideInRight_0.8s_ease-out_0.7s_forwards]"
               />
             </div>
@@ -142,8 +142,8 @@ export const slides = [
               </div>
               
               <img 
-                src={globalMap} 
-                alt="Mapa de red empresarial global" 
+                src={businessMeeting} 
+                alt="Reunión empresarial sobre ubicación geográfica" 
                 className="w-full h-52 object-cover rounded-xl shadow-lg mb-6 opacity-0 animate-[zoomIn_0.7s_ease-out_1.1s_forwards]"
               />
               
@@ -175,8 +175,8 @@ export const slides = [
               </div>
               
               <img 
-                src={businessSectors} 
-                alt="Diversidad de sectores empresariales" 
+                src={b2bPartnership} 
+                alt="Diferentes tipos de organizaciones empresariales" 
                 className="w-full h-52 object-cover rounded-xl shadow-lg mb-6 opacity-0 animate-[zoomIn_0.7s_ease-out_1.3s_forwards]"
               />
               
@@ -234,12 +234,6 @@ export const slides = [
                 <h3 className="font-serif text-3xl font-bold text-foreground">Tamaño Organizacional</h3>
               </div>
               
-              <img 
-                src={smallVsLarge} 
-                alt="Comparación pequeñas vs grandes empresas" 
-                className="w-full h-52 object-cover rounded-xl shadow-lg mb-6 opacity-0 animate-[scaleIn_0.7s_ease-out_1s_forwards]"
-              />
-              
               <div className="space-y-4">
                 <p className="text-lg text-foreground leading-relaxed opacity-0 animate-[fadeIn_0.5s_ease-out_1.3s_forwards]">
                   El tamaño influye en la capacidad de compra, necesidades y expectativas de servicio.
@@ -272,12 +266,6 @@ export const slides = [
                 </div>
                 <h3 className="font-serif text-3xl font-bold text-foreground">Uso del Producto</h3>
               </div>
-              
-              <img 
-                src={productUsage} 
-                alt="Uso de producto en contexto empresarial" 
-                className="w-full h-52 object-cover rounded-xl shadow-lg mb-6 opacity-0 animate-[scaleIn_0.7s_ease-out_1.2s_forwards]"
-              />
               
               <div className="space-y-4">
                 <p className="text-lg text-foreground leading-relaxed opacity-0 animate-[fadeIn_0.5s_ease-out_1.5s_forwards]">
@@ -338,12 +326,6 @@ export const slides = [
                   con los que convivimos o con los que nos identificamos.
                 </p>
               </div>
-              
-              <img 
-                src={friendsGroup} 
-                alt="Grupo de amigos interactuando" 
-                className="w-full rounded-xl shadow-lg object-cover h-56 opacity-0 animate-[zoomIn_0.7s_ease-out_1.2s_forwards]"
-              />
 
               <div className="space-y-4">
                 {[
@@ -483,13 +465,8 @@ export const slides = [
             <div className="space-y-6">
               <img 
                 src={friendsGroup} 
-                alt="Grupo de amigos interactuando" 
+                alt="Grupos de referencia y relaciones sociales" 
                 className="w-full rounded-2xl shadow-2xl object-cover h-72 opacity-0 animate-[slideInRight_0.8s_ease-out_0.4s_forwards]"
-              />
-              <img 
-                src={socialMedia} 
-                alt="Comunidad en redes sociales" 
-                className="w-full rounded-2xl shadow-2xl object-cover h-72 opacity-0 animate-[slideInRight_0.8s_ease-out_0.7s_forwards]"
               />
               
               <Card className="p-6 bg-gradient-to-br from-chart-2/10 to-primary/10 border-chart-2 opacity-0 animate-[scaleIn_0.7s_ease-out_1.8s_forwards]">
@@ -611,8 +588,8 @@ export const slides = [
 
             <div className="space-y-6">
               <img 
-                src={modernFamily} 
-                alt="Familia moderna en el hogar" 
+                src={diverseHousehold} 
+                alt="Familia y roles en decisiones de compra" 
                 className="w-full rounded-2xl shadow-2xl object-cover h-80 opacity-0 animate-[slideInRight_0.8s_ease-out_0.8s_forwards]"
               />
 
@@ -672,8 +649,8 @@ export const slides = [
               </div>
 
               <img 
-                src={diverseHousehold} 
-                alt="Tipos diversos de hogares" 
+                src={socialMedia} 
+                alt="Diferentes unidades familiares y patrones de consumo" 
                 className="w-full rounded-xl object-cover h-56 shadow-lg opacity-0 animate-[zoomIn_0.7s_ease-out_1.2s_forwards]"
               />
 
@@ -727,13 +704,7 @@ export const slides = [
             </Card>
 
             <div className="space-y-6">
-              <img 
-                src={modernFamily} 
-                alt="Familia moderna en el hogar" 
-                className="w-full rounded-2xl shadow-2xl object-cover h-96 opacity-0 animate-[slideInRight_0.8s_ease-out_0.8s_forwards]"
-              />
-
-              <Card className="p-6 bg-gradient-to-br from-primary/10 to-chart-4/10 border-primary opacity-0 animate-[scaleIn_0.7s_ease-out_2.3s_forwards]">
+              <Card className="p-6 bg-gradient-to-br from-primary/10 to-chart-4/10 border-primary opacity-0 animate-[scaleIn_0.7s_ease-out_0.8s_forwards]">
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <Target className="w-8 h-8 text-primary flex-shrink-0" />

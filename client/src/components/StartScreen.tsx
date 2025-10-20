@@ -43,17 +43,13 @@ export default function StartScreen({ onStart }: StartScreenProps) {
       setAnimationPhase('countdown');
       
       setTimeout(() => {
-        setAnimationPhase('plane');
-      }, 3000);
-      
-      setTimeout(() => {
         setAnimationPhase('buildings');
-      }, 5000);
+      }, 3000);
       
       setTimeout(() => {
         setAnimationPhase('content');
         setShowContent(true);
-      }, 7500);
+      }, 5500);
     }
   }, [keysPressed, animationPhase]);
 
@@ -186,163 +182,18 @@ export default function StartScreen({ onStart }: StartScreenProps) {
         )}
       </AnimatePresence>
 
-      {/* Airplane Animation */}
-      <AnimatePresence>
-        {animationPhase === 'plane' && (
-          <motion.div
-            initial={{ x: '-25%', y: '35%', opacity: 0, scale: 0.7 }}
-            animate={{ 
-              x: '125%', 
-              y: '-15%',
-              opacity: [0, 1, 1, 0.8, 0],
-              scale: [0.7, 1.1, 1, 0.95, 0.85],
-              rotate: [-8, -2, 0, 2, 8]
-            }}
-            transition={{ 
-              duration: 2.5,
-              ease: [0.22, 1, 0.36, 1]
-            }}
-            className="absolute z-40 pointer-events-none"
-            style={{ 
-              top: '35%',
-              filter: 'drop-shadow(0 15px 40px rgba(59, 130, 246, 0.5)) drop-shadow(0 5px 15px rgba(59, 130, 246, 0.3))'
-            }}
-          >
-            <svg width="250" height="250" viewBox="0 0 250 250" fill="none">
-              {/* Professional Airplane - sleek and realistic */}
-              <motion.g
-                animate={{
-                  y: [-3, 3, -3],
-                }}
-                transition={{
-                  duration: 0.6,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                {/* Main Fuselage - streamlined */}
-                <ellipse cx="125" cy="125" rx="75" ry="18" fill="url(#planeGradient)" />
-                <ellipse cx="125" cy="122" rx="75" ry="12" fill="url(#planeHighlight)" opacity="0.4" />
-                
-                {/* Nose cone */}
-                <path d="M 200 125 Q 210 125 215 125 Q 210 122 200 122 Z" fill="#60a5fa" opacity="0.9" />
-                <path d="M 200 125 Q 210 125 215 125 Q 210 128 200 128 Z" fill="#1e40af" opacity="0.7" />
-                
-                {/* Main Wings - swept back design */}
-                <path d="M 140 125 L 50 105 L 45 108 L 60 125 L 45 142 L 50 145 L 140 125 Z" 
-                      fill="url(#wingGradient)" opacity="0.95" />
-                <path d="M 140 125 L 200 105 L 205 108 L 190 125 L 205 142 L 200 145 L 140 125 Z" 
-                      fill="url(#wingGradient)" opacity="0.95" />
-                
-                {/* Wing details and shadows */}
-                <path d="M 140 125 L 50 105 L 55 110 L 140 128 Z" fill="#1e3a8a" opacity="0.3" />
-                <path d="M 140 125 L 200 105 L 195 110 L 140 128 Z" fill="#1e3a8a" opacity="0.3" />
-                
-                {/* Cockpit - detailed */}
-                <ellipse cx="185" cy="125" rx="28" ry="15" fill="url(#cockpitGradient)" />
-                <ellipse cx="190" cy="123" rx="18" ry="10" fill="#60a5fa" opacity="0.5" />
-                <path d="M 170 125 Q 175 120 185 120 Q 195 120 200 125 Q 195 130 185 130 Q 175 130 170 125 Z" 
-                      fill="url(#glassGradient)" opacity="0.7" />
-                
-                {/* Tail section */}
-                <path d="M 50 125 L 35 110 L 42 125 L 35 140 Z" fill="url(#tailGradient)" />
-                <path d="M 50 125 L 38 105 L 45 125 Z" fill="#3b82f6" opacity="0.8" />
-                
-                {/* Engines - realistic turbines */}
-                <ellipse cx="105" cy="112" rx="12" ry="10" fill="#0f172a" />
-                <ellipse cx="105" cy="138" rx="12" ry="10" fill="#0f172a" />
-                <circle cx="105" cy="112" r="8" fill="url(#engineGradient)" />
-                <circle cx="105" cy="138" r="8" fill="url(#engineGradient)" />
-                <circle cx="106" cy="111" r="5" fill="#3b82f6" opacity="0.9" />
-                <circle cx="106" cy="137" r="5" fill="#3b82f6" opacity="0.9" />
-                <circle cx="107" cy="110" r="2" fill="#60a5fa" />
-                <circle cx="107" cy="136" r="2" fill="#60a5fa" />
-                
-                {/* Motion trails - speed lines */}
-                <motion.g
-                  animate={{
-                    opacity: [0.4, 0.7, 0.4],
-                    x: [-5, 0, -5]
-                  }}
-                  transition={{ duration: 0.3, repeat: Infinity }}
-                >
-                  <line x1="35" y1="125" x2="0" y2="125" stroke="#3b82f6" strokeWidth="3" opacity="0.4" strokeLinecap="round" />
-                  <line x1="40" y1="120" x2="5" y2="118" stroke="#60a5fa" strokeWidth="2" opacity="0.3" strokeLinecap="round" />
-                  <line x1="40" y1="130" x2="5" y2="132" stroke="#60a5fa" strokeWidth="2" opacity="0.3" strokeLinecap="round" />
-                  <line x1="45" y1="115" x2="15" y2="112" stroke="#93c5fd" strokeWidth="1.5" opacity="0.2" strokeLinecap="round" />
-                  <line x1="45" y1="135" x2="15" y2="138" stroke="#93c5fd" strokeWidth="1.5" opacity="0.2" strokeLinecap="round" />
-                </motion.g>
-                
-                {/* Contrails */}
-                <motion.path
-                  d="M 35 125 Q 15 125 0 126"
-                  stroke="url(#contrailGradient)"
-                  strokeWidth="4"
-                  fill="none"
-                  opacity="0.3"
-                  animate={{
-                    strokeDashoffset: [0, -20, 0],
-                    opacity: [0.3, 0.5, 0.3]
-                  }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                  strokeDasharray="10 5"
-                />
-              </motion.g>
-              
-              <defs>
-                <linearGradient id="planeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#1e40af" />
-                  <stop offset="50%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#60a5fa" />
-                </linearGradient>
-                <linearGradient id="planeHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.1" />
-                </linearGradient>
-                <linearGradient id="wingGradient" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.7" />
-                  <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.7" />
-                </linearGradient>
-                <linearGradient id="cockpitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#60a5fa" />
-                  <stop offset="100%" stopColor="#3b82f6" />
-                </linearGradient>
-                <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="#93c5fd" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.6" />
-                </linearGradient>
-                <linearGradient id="tailGradient" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="100%" stopColor="#1e40af" />
-                </linearGradient>
-                <radialGradient id="engineGradient">
-                  <stop offset="0%" stopColor="#1e3a8a" />
-                  <stop offset="50%" stopColor="#1e40af" />
-                  <stop offset="100%" stopColor="#0f172a" />
-                </radialGradient>
-                <linearGradient id="contrailGradient" x1="100%" y1="0%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Professional Buildings Animation */}
       <AnimatePresence>
         {(animationPhase === 'buildings' || animationPhase === 'content') && (
-          <div className="absolute bottom-0 left-0 right-0 z-30 h-[450px] pointer-events-none overflow-hidden">
+          <div className="absolute bottom-0 left-0 right-0 z-30 h-[320px] pointer-events-none overflow-hidden">
             {[...Array(20)].map((_, i) => {
               const buildingTypes = [
-                { width: 80, height: 280, windows: 4 },
-                { width: 95, height: 350, windows: 5 },
-                { width: 70, height: 220, windows: 3 },
-                { width: 110, height: 400, windows: 6 },
-                { width: 85, height: 310, windows: 4 },
+                { width: 80, height: 200, windows: 4 },
+                { width: 95, height: 250, windows: 5 },
+                { width: 70, height: 160, windows: 3 },
+                { width: 110, height: 280, windows: 6 },
+                { width: 85, height: 220, windows: 4 },
               ];
               const building = buildingTypes[i % buildingTypes.length];
               const hasAntenna = i % 4 === 0;
