@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -50,37 +50,37 @@
 
   --popover-border: 220 14% 88%;
 
-  --primary: 220 60% 35%;
+  --primary: 222 84% 5%;
 
-  --primary-foreground: 220 60% 98%;
+  --primary-foreground: 210 40% 98%;
 
-  --secondary: 215 16% 88%;
+  --secondary: 210 40% 96%;
 
-  --secondary-foreground: 215 20% 22%;
+  --secondary-foreground: 222 84% 5%;
 
-  --muted: 220 15% 90%;
+  --muted: 210 40% 96%;
 
-  --muted-foreground: 220 18% 40%;
+  --muted-foreground: 215 16% 47%;
 
-  --accent: 220 18% 88%;
+  --accent: 210 40% 96%;
 
-  --accent-foreground: 220 25% 25%;
+  --accent-foreground: 222 84% 5%;
 
-  --destructive: 0 65% 42%;
+  --destructive: 0 84% 60%;
 
-  --destructive-foreground: 0 65% 98%;
+  --destructive-foreground: 210 40% 98%;
 
-  --input: 220 15% 75%;
-  --ring: 45 80% 55%;
-  --chart-1: 220 60% 35%;
-  --chart-2: 45 80% 55%;
-  --chart-3: 200 70% 50%;
-  --chart-4: 160 60% 45%;
-  --chart-5: 280 50% 50%;
+  --input: 214 32% 91%;
+  --ring: 222 84% 5%;
+  --chart-1: 222 84% 5%;
+  --chart-2: 210 40% 50%;
+  --chart-3: 142 76% 36%;
+  --chart-4: 199 89% 48%;
+  --chart-5: 280 100% 70%;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-mono: 'Montserrat', Menlo, monospace;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 1px 2px 0px hsl(220 25% 20% / 0.05);
   --shadow-xs: 0px 1px 3px 0px hsl(220 25% 20% / 0.08);
@@ -168,33 +168,33 @@
 
   --popover-border: 220 16% 26%;
 
-  --primary: 220 55% 45%;
+  --primary: 210 40% 98%;
 
-  --primary-foreground: 220 55% 98%;
+  --primary-foreground: 222 84% 5%;
 
-  --secondary: 220 16% 25%;
+  --secondary: 222 84% 5%;
 
-  --secondary-foreground: 0 0% 90%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 220 16% 23%;
+  --muted: 222 84% 5%;
 
-  --muted-foreground: 220 12% 72%;
+  --muted-foreground: 215 16% 47%;
 
-  --accent: 220 18% 24%;
+  --accent: 222 84% 5%;
 
-  --accent-foreground: 0 0% 88%;
+  --accent-foreground: 210 40% 98%;
 
-  --destructive: 0 60% 48%;
+  --destructive: 0 84% 60%;
 
-  --destructive-foreground: 0 60% 98%;
+  --destructive-foreground: 210 40% 98%;
 
-  --input: 220 16% 35%;
-  --ring: 45 60% 65%;
-  --chart-1: 220 55% 65%;
-  --chart-2: 45 75% 65%;
-  --chart-3: 200 65% 65%;
-  --chart-4: 160 55% 60%;
-  --chart-5: 280 45% 65%;
+  --input: 222 84% 5%;
+  --ring: 210 40% 98%;
+  --chart-1: 210 40% 98%;
+  --chart-2: 210 40% 50%;
+  --chart-3: 142 76% 36%;
+  --chart-4: 199 89% 48%;
+  --chart-5: 280 100% 70%;
 
   --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.15);
   --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.20);
@@ -443,5 +443,78 @@
       opacity: 1;
       transform: scale(1);
     }
+  }
+
+  @keyframes windowFlicker {
+    0%, 100% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+
+  /* Smooth transitions for all interactive elements */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Enhanced hover effects */
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Gradient text animation */
+  .gradient-text {
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--chart-2)), hsl(var(--chart-3)));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Button animations */
+  .btn-animate {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-animate::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-animate:hover::before {
+    left: 100%;
   }
 }

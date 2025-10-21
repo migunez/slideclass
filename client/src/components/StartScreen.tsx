@@ -55,26 +55,16 @@ export default function StartScreen({ onStart }: StartScreenProps) {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-background">
-      <div 
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `url(${gradientBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      />
+      {/* Fondo minimalista con gradiente sutil */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-muted/5 to-background" />
       
-      <div 
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'blur(8px)',
-        }}
-      />
-
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background/80 to-chart-2/20 backdrop-blur-sm" />
+      {/* Patrón geométrico sutil */}
+      <div className="absolute inset-0 opacity-[0.02]">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `radial-gradient(circle at 25% 25%, hsl(var(--primary)) 0%, transparent 50%),
+                           radial-gradient(circle at 75% 75%, hsl(var(--chart-2)) 0%, transparent 50%)`,
+        }} />
+      </div>
 
       {/* Countdown Animation - 3D Number 3 */}
       <AnimatePresence>
@@ -183,188 +173,79 @@ export default function StartScreen({ onStart }: StartScreenProps) {
       </AnimatePresence>
 
 
-      {/* Professional Buildings Animation */}
+      {/* Optimized Buildings Animation - Reduced complexity */}
       <AnimatePresence>
         {(animationPhase === 'buildings' || animationPhase === 'content') && (
-          <div className="absolute bottom-0 left-0 right-0 z-30 h-[320px] pointer-events-none overflow-hidden">
-            {[...Array(20)].map((_, i) => {
+          <div className="absolute bottom-0 left-0 right-0 z-30 h-[280px] pointer-events-none overflow-hidden">
+            {[...Array(12)].map((_, i) => {
               const buildingTypes = [
-                { width: 80, height: 200, windows: 4 },
-                { width: 95, height: 250, windows: 5 },
-                { width: 70, height: 160, windows: 3 },
-                { width: 110, height: 280, windows: 6 },
+                { width: 70, height: 180, windows: 3 },
                 { width: 85, height: 220, windows: 4 },
+                { width: 60, height: 140, windows: 2 },
+                { width: 95, height: 260, windows: 4 },
               ];
               const building = buildingTypes[i % buildingTypes.length];
-              const hasAntenna = i % 4 === 0;
-              const hasHelipad = i % 5 === 0;
+              const hasAntenna = i % 5 === 0;
               
               return (
                 <motion.div
                   key={i}
-                  initial={{ y: 500, opacity: 0 }}
+                  initial={{ y: 400, opacity: 0 }}
                   animate={{ 
                     y: 0, 
-                    opacity: [0, 0.95, 1],
+                    opacity: 1,
                   }}
                   transition={{ 
-                    duration: 1.8,
-                    delay: i * 0.06,
+                    duration: 1.2,
+                    delay: i * 0.08,
                     ease: [0.22, 1, 0.36, 1]
                   }}
-                  className="absolute bottom-0"
+                  className="absolute bottom-0 will-change-transform"
                   style={{ 
-                    left: `${i * 5.3}%`,
+                    left: `${i * 8.5}%`,
                     width: `${building.width}px`,
                     height: `${building.height}px`,
-                    filter: 'drop-shadow(0 -8px 25px rgba(59, 130, 246, 0.25))'
                   }}
                 >
-                  <svg width="100%" height="100%" viewBox="0 0 120 500" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id={`buildingGrad${i}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#0f172a" stopOpacity="0.95" />
-                        <stop offset="50%" stopColor={i % 3 === 0 ? "#1e3a8a" : i % 3 === 1 ? "#1e40af" : "#1e293b"} stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#0f172a" stopOpacity="0.85" />
-                      </linearGradient>
-                      <linearGradient id={`buildingShadow${i}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#1e40af" stopOpacity="0.3" />
-                        <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.6" />
-                      </linearGradient>
-                      <linearGradient id={`windowGlow${i}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.9" />
-                        <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.7" />
-                      </linearGradient>
-                    </defs>
-                    
-                    {/* Building main structure */}
-                    <rect x="0" y="0" width="120" height="500" fill={`url(#buildingGrad${i})`} />
-                    
-                    {/* Side shadow for depth */}
-                    <rect x="0" y="0" width="8" height="500" fill="#000" opacity="0.3" />
-                    <rect x="112" y="0" width="8" height="500" fill={`url(#buildingShadow${i})`} opacity="0.4" />
-                    
-                    {/* Building edge highlights */}
-                    <rect x="2" y="0" width="2" height="500" fill="#3b82f6" opacity="0.15" />
-                    <rect x="116" y="0" width="2" height="500" fill="#1e40af" opacity="0.2" />
-                    
-                    {/* Windows grid - more realistic */}
-                    {[...Array(Math.floor(500 / 35))].map((_, row) => (
-                      [...Array(building.windows)].map((_, col) => {
-                        const windowX = 15 + col * (90 / building.windows);
-                        const windowY = 20 + row * 35;
-                        const isLit = Math.random() > 0.3;
-                        
-                        return (
-                          <g key={`${row}-${col}`}>
-                            {/* Window frame */}
-                            <rect
-                              x={windowX}
-                              y={windowY}
-                              width={90 / building.windows - 8}
-                              height="25"
-                              fill="#0a0f1a"
-                              opacity="0.8"
-                            />
-                            {/* Window panes with realistic lighting */}
-                            <motion.rect
-                              x={windowX + 1}
-                              y={windowY + 1}
-                              width={(90 / building.windows - 8) / 2 - 2}
-                              height="23"
-                              fill={isLit ? `url(#windowGlow${i})` : "#1e3a8a"}
-                              opacity={isLit ? 0.8 : 0.3}
-                              animate={isLit ? {
-                                opacity: [0.7, 0.95, 0.7]
-                              } : {}}
-                              transition={{
-                                duration: 3 + Math.random() * 3,
-                                delay: Math.random() * 2,
-                                repeat: Infinity,
-                                ease: "easeInOut"
+                  {/* Simplified building using CSS instead of complex SVG */}
+                  <div 
+                    className="w-full h-full relative"
+                    style={{
+                      background: `linear-gradient(to right, #0f172a 0%, ${i % 3 === 0 ? '#1e3a8a' : i % 3 === 1 ? '#1e40af' : '#1e293b'} 50%, #0f172a 100%)`,
+                      boxShadow: 'inset 2px 0 4px rgba(59, 130, 246, 0.1), inset -2px 0 4px rgba(0, 0, 0, 0.3)',
+                    }}
+                  >
+                    {/* Simplified windows grid */}
+                    <div className="absolute inset-0 p-3">
+                      <div className="grid gap-2 h-full" style={{ gridTemplateColumns: `repeat(${building.windows}, 1fr)`, gridTemplateRows: `repeat(${Math.floor(building.height / 25)}, 1fr)` }}>
+                        {[...Array(building.windows * Math.floor(building.height / 25))].map((_, windowIndex) => {
+                          const isLit = Math.random() > 0.4;
+                          return (
+                            <div
+                              key={windowIndex}
+                              className={`rounded-sm transition-opacity duration-1000 ${
+                                isLit 
+                                  ? 'bg-blue-400/80 shadow-sm shadow-blue-400/50' 
+                                  : 'bg-slate-800/60'
+                              }`}
+                              style={{
+                                animation: isLit ? `windowFlicker ${3 + Math.random() * 2}s ease-in-out infinite` : 'none',
+                                animationDelay: `${Math.random() * 2}s`
                               }}
                             />
-                            <motion.rect
-                              x={windowX + (90 / building.windows - 8) / 2 + 1}
-                              y={windowY + 1}
-                              width={(90 / building.windows - 8) / 2 - 2}
-                              height="23"
-                              fill={isLit ? `url(#windowGlow${i})` : "#1e3a8a"}
-                              opacity={isLit ? 0.8 : 0.3}
-                              animate={isLit ? {
-                                opacity: [0.8, 0.95, 0.8]
-                              } : {}}
-                              transition={{
-                                duration: 2.5 + Math.random() * 3,
-                                delay: Math.random() * 2,
-                                repeat: Infinity,
-                                ease: "easeInOut"
-                              }}
-                            />
-                            {/* Window reflection */}
-                            <rect
-                              x={windowX + 1}
-                              y={windowY + 1}
-                              width={(90 / building.windows - 8) - 2}
-                              height="8"
-                              fill="#60a5fa"
-                              opacity="0.15"
-                            />
-                          </g>
-                        );
-                      })
-                    ))}
+                          );
+                        })}
+                      </div>
+                    </div>
                     
-                    {/* Roof details */}
-                    {hasHelipad && (
-                      <g>
-                        <rect x="25" y="-15" width="70" height="20" fill="#1e3a8a" opacity="0.9" />
-                        <circle cx="60" cy="-5" r="18" stroke="#3b82f6" strokeWidth="2" fill="none" opacity="0.6" />
-                        <circle cx="60" cy="-5" r="12" stroke="#3b82f6" strokeWidth="1.5" fill="none" opacity="0.5" />
-                        <text x="60" y="0" fontSize="14" fill="#60a5fa" textAnchor="middle" opacity="0.7" fontWeight="bold">H</text>
-                      </g>
+                    {/* Simplified antenna */}
+                    {hasAntenna && (
+                      <div className="absolute -top-8 left-1/2 -translate-x-1/2">
+                        <div className="w-1 h-8 bg-blue-600/80" />
+                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" style={{ marginTop: '-2px', marginLeft: '-2px' }} />
+                      </div>
                     )}
-                    
-                    {hasAntenna && !hasHelipad && (
-                      <g>
-                        <rect x="55" y="-40" width="4" height="45" fill="#1e40af" opacity="0.8" />
-                        <rect x="53" y="-42" width="8" height="4" fill="#3b82f6" opacity="0.7" />
-                        <motion.circle
-                          cx="57"
-                          cy="-44"
-                          r="3"
-                          fill="#ef4444"
-                          animate={{
-                            opacity: [0.7, 1, 0.7],
-                            scale: [1, 1.2, 1]
-                          }}
-                          transition={{
-                            duration: 1.5,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                          }}
-                        />
-                        {/* Signal waves */}
-                        <motion.circle
-                          cx="57"
-                          cy="-44"
-                          r="6"
-                          stroke="#ef4444"
-                          strokeWidth="1"
-                          fill="none"
-                          animate={{
-                            opacity: [0, 0.5, 0],
-                            r: [4, 12, 20]
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeOut"
-                          }}
-                        />
-                      </g>
-                    )}
-                  </svg>
+                  </div>
                 </motion.div>
               );
             })}
@@ -389,11 +270,11 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.8 }}
-                className="font-mono text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight uppercase tracking-wide"
+                className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-foreground leading-[0.9] tracking-tight"
               >
-                Segmentación de Mercados
-                <br />
-                <span className="bg-gradient-to-r from-primary via-chart-2 to-chart-3 bg-clip-text text-transparent">
+                <span className="block">Segmentación</span>
+                <span className="block">de Mercados</span>
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-light text-muted-foreground mt-4">
                   y Comportamiento del Consumidor
                 </span>
               </motion.h1>
@@ -402,9 +283,10 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="font-mono text-base md:text-lg text-muted-foreground uppercase tracking-widest max-w-2xl mx-auto"
+                className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light"
               >
-                Análisis Estratégico de Mercados Industriales y Factores de Decisión
+                Análisis estratégico de variables de segmentación en mercados industriales 
+                y factores sociales que influyen en las decisiones de compra
               </motion.p>
 
               <motion.div 
@@ -417,9 +299,9 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                   data-testid="button-start-presentation"
                   size="lg"
                   onClick={onStart}
-                  className="group relative px-12 py-7 text-lg font-semibold rounded-full bg-gradient-to-r from-primary to-chart-3 text-primary-foreground shadow-2xl hover:shadow-chart-2/50 transition-all duration-500 hover:scale-105"
+                  className="group relative px-16 py-6 text-lg font-medium rounded-2xl bg-primary text-primary-foreground shadow-2xl hover:shadow-primary/25 transition-all duration-300 hover:scale-[1.02] border border-primary/20"
                 >
-                  <Play className="w-5 h-5 mr-2 inline-block group-hover:translate-x-1 transition-transform" />
+                  <Play className="w-5 h-5 mr-3 inline-block group-hover:translate-x-1 transition-transform duration-300" />
                   Iniciar Presentación
                 </Button>
                 
@@ -427,9 +309,9 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.8, duration: 0.6 }}
-                  className="text-sm text-muted-foreground"
+                  className="text-sm text-muted-foreground/70 font-mono"
                 >
-                  Usa las flechas del teclado o desliza para navegar
+                  ← → Navegar • Esc Salir • Desliza para cambiar slides
                 </motion.p>
               </motion.div>
             </motion.div>
@@ -442,7 +324,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="text-sm text-muted-foreground/50 font-mono"
+            className="text-sm text-muted-foreground/40 font-mono bg-background/80 backdrop-blur-sm px-4 py-2 rounded-lg border border-border/30"
           >
             Presiona 6 + 7 para comenzar...
           </motion.div>

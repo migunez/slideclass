@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { GlobalBubbles } from '@/components/GlobalBubbles';
 
 interface Slide {
   id: number;
@@ -93,24 +94,47 @@ export default function Presentation({ slides, onClose }: PresentationProps) {
 
   return (
     <div className="fixed inset-0 bg-background z-50 overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-border z-50">
+      {/* Bubbles globales */}
+      <GlobalBubbles />
+      
+      {/* Progress bar más elegante */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-muted/20 z-50">
         <div 
-          className="h-full bg-gradient-to-r from-primary via-chart-2 to-chart-3 transition-all duration-700 ease-out"
+          className="h-full bg-gradient-to-r from-primary via-chart-2 to-chart-3 transition-all duration-700 ease-out rounded-r-full"
           style={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
         />
       </div>
 
-      <Button
-        data-testid="button-close-presentation"
-        size="icon"
-        variant="ghost"
-        onClick={onClose}
-        className="absolute top-4 right-4 z-50 text-foreground/70"
-      >
-        <X className="w-5 h-5" />
-      </Button>
+      {/* Header con información de slide */}
+      <div className="absolute top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/50">
+        <div className="flex items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-4">
+            <div className="text-sm font-mono text-muted-foreground">
+              {String(currentSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+            </div>
+            <div className="w-24 h-1 bg-muted/30 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-primary to-chart-2 transition-all duration-700 ease-out"
+                style={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
+              />
+            </div>
+          </div>
+          
+          <Button
+            data-testid="button-close-presentation"
+            size="sm"
+            variant="ghost"
+            onClick={onClose}
+            className="text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+          >
+            <X className="w-4 h-4 mr-2" />
+            Salir
+          </Button>
+        </div>
+      </div>
 
-      <div className="relative w-full h-full overflow-hidden">
+      {/* Contenido principal */}
+      <div className="relative w-full h-full pt-20 overflow-hidden">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
@@ -131,13 +155,14 @@ export default function Presentation({ slides, onClose }: PresentationProps) {
         ))}
       </div>
 
+      {/* Navegación mejorada */}
       {currentSlide > 0 && (
         <Button
           data-testid="button-prev-slide"
           size="icon"
           variant="ghost"
           onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm shadow-lg border border-border"
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-40 w-14 h-14 rounded-full bg-background/90 backdrop-blur-md shadow-xl border border-border/50 hover:bg-muted/50 transition-all duration-300"
         >
           <ChevronLeft className="w-6 h-6" />
         </Button>
@@ -149,13 +174,14 @@ export default function Presentation({ slides, onClose }: PresentationProps) {
           size="icon"
           variant="ghost"
           onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm shadow-lg border border-border"
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-40 w-14 h-14 rounded-full bg-background/90 backdrop-blur-md shadow-xl border border-border/50 hover:bg-muted/50 transition-all duration-300"
         >
           <ChevronRight className="w-6 h-6" />
         </Button>
       )}
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-40">
+      {/* Indicadores de slides mejorados */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-40">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -163,12 +189,19 @@ export default function Presentation({ slides, onClose }: PresentationProps) {
             onClick={() => goToSlide(index)}
             className={`transition-all duration-300 rounded-full ${
               index === currentSlide
-                ? 'w-10 h-3 bg-gradient-to-r from-primary to-chart-2'
-                : 'w-3 h-3 bg-border hover-elevate'
+                ? 'w-12 h-3 bg-gradient-to-r from-primary to-chart-2 shadow-lg'
+                : 'w-3 h-3 bg-muted-foreground/40 hover:bg-muted-foreground/60 hover:scale-110'
             }`}
             aria-label={`Ir a slide ${index + 1}`}
           />
         ))}
+      </div>
+
+      {/* Instrucciones de navegación */}
+      <div className="absolute bottom-8 right-8 z-40">
+        <div className="text-xs text-muted-foreground/60 font-mono bg-background/80 backdrop-blur-sm px-3 py-2 rounded-lg border border-border/30">
+          ← → Navegar • Esc Salir
+        </div>
       </div>
     </div>
   );
